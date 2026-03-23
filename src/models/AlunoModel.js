@@ -23,7 +23,7 @@ export default class AlunoModel {
     async atualizar() {
         return prisma.aluno.update({
             where: { id: this.id },
-            data: { nome: this.nome, estado: this.estado, preco: this.preco },
+            data: { nome: this.nome, escola: this.escola, turma: this.turma, foto: this.foto },
         });
     }
 
