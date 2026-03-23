@@ -1,6 +1,6 @@
 import prisma from '../utils/prismaClient.js';
 
-export default class ExemploModel {
+export default class AlunoModel {
     constructor({ id = null, nome, escola = null, turma = null, foto = null } = {}) {
         this.id = id;
         this.nome = nome;
@@ -10,7 +10,7 @@ export default class ExemploModel {
     }
 
     async criar() {
-        return prisma.exemplo.create({
+        return prisma.aluno.create({
             data: {
                 nome: this.nome,
                 escola: this.escola,
@@ -21,14 +21,14 @@ export default class ExemploModel {
     }
 
     async atualizar() {
-        return prisma.exemplo.update({
+        return prisma.aluno.update({
             where: { id: this.id },
             data: { nome: this.nome, estado: this.estado, preco: this.preco },
         });
     }
 
     async deletar() {
-        return prisma.exemplo.delete({ where: { id: this.id } });
+        return prisma.aluno.delete({ where: { id: this.id } });
     }
 
     static async buscarTodos(filtros = {}) {
@@ -38,7 +38,7 @@ export default class ExemploModel {
         if (filtros.escola) where.escola = { contains: filtros.escola, mode: 'insensitive' }; if (filtros.turma) where.turma = { contains: filtros.turma, mode: 'insensitive' };
         if (filtros.foto) where.foto = { contains: filtros.foto, mode: 'insensitive' };
 
-        return prisma.exemplo.findMany({ where });
+        return prisma.aluno.findMany({ where });
     }
 
     static async buscarPorId(id) {
